@@ -7,7 +7,6 @@ import org.example.model.AggregatedRecord;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 public class JsonStorage implements DataStorage {
@@ -21,18 +20,7 @@ public class JsonStorage implements DataStorage {
 
     @Override
     public void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
-        List<AggregatedRecord> data = new ArrayList<>();
-
-        if (mode == WriteMode.APPEND) {
-            data.addAll(readAll());
-        }
-        data.addAll(records);
-
-        Path parent = path.toAbsolutePath().getParent();
-        if (parent != null) {
-            Files.createDirectories(parent);
-        }
-
+        List<AggregatedRecord> data = prepareForSave(records, mode, path);
         objectMapper.writerWithDefaultPrettyPrinter()
                 .writeValue(path.toFile(), data);
     }
