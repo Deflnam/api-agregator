@@ -27,8 +27,20 @@ public class OpenMeteoSource implements ApiSource {
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
         String[] parts = params.split(";");
-        String lat = parts.length > 0 && !parts[0].isBlank() ? parts[0] : "59.93";
-        String lon = parts.length > 1 && !parts[1].isBlank() ? parts[1] : "30.31";
+        if (parts.length != 2) {
+            throw new IllegalArgumentException("Ожидаются координаты в формате 'широта;долгота', например 59.93;30.31");
+        }
+        double lat;
+        double lon;
+        try {
+            lat = Double.parseDouble(parts[0].trim());
+            lon = Double.parseDouble(parts[1].trim());
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Координаты должны быть числами: " + params);
+        }
+        if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+            throw new IllegalArgumentException("Координаты вне допустимого диапазона: " + params);
+        }
 
         String url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat
                 + "&longitude=" + lon

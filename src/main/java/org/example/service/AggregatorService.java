@@ -50,19 +50,21 @@ public class AggregatorService {
                 AggregatedRecord record = source.fetch(params);
                 results.add(record);
                 log.info("[END] {} params={} OK", apiName, params);
-            } catch (InterruptedException e) {
+            } catch (IllegalArgumentException ex) {
+                log.error("[END] {} params={} INVALID_PARAMS: {}", apiName, params, ex.getMessage());
+            } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
                 log.error("[END] {} params={} INTERRUPTED", apiName, params);
-            } catch (IOException e) {
-                log.error("[END] {} params={} ERROR: {}", apiName, params, e.getMessage());
+            } catch (IOException ex) {
+                log.error("[END] {} params={} ERROR: {}", apiName, params, ex.getMessage());
             }
         }
 
         try {
             storage.save(results, mode);
             log.info("Сохранено записей: {}", results.size());
-        } catch (IOException e) {
-            log.error("Ошибка сохранения данных: {}", e.getMessage());
+        } catch (IOException ex) {
+            log.error("Ошибка сохранения данных: {}", ex.getMessage());
         }
     }
 }

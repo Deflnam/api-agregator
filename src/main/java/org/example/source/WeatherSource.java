@@ -28,6 +28,10 @@ public class WeatherSource implements ApiSource {
 
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
+        if (!params.matches("[\\p{L}\\s-]+")) {
+            throw new IllegalArgumentException("Название города должно содержать только буквы: " + params);
+        }
+
         String city = URLEncoder.encode(params, StandardCharsets.UTF_8);
         String url = "https://wttr.in/" + city + "?format=j1";
 

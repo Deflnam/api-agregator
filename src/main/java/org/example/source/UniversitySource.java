@@ -28,6 +28,10 @@ public class UniversitySource implements ApiSource {
 
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
+        if (!params.matches("[\\p{L}\\s-]+")) {
+            throw new IllegalArgumentException("Название страны должно содержать только буквы: " + params);
+        }
+
         String country = URLEncoder.encode(params, StandardCharsets.UTF_8);
         //noinspection HttpUrlsUsage
         String url = "http://universities.hipolabs.com/search?country=" + country;
