@@ -33,17 +33,7 @@ public class CsvStorage implements DataStorage {
 
     @Override
     public void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
-        List<AggregatedRecord> data = new ArrayList<>();
-
-        if (mode == WriteMode.APPEND) {
-            data.addAll(readAll());
-        }
-        data.addAll(records);
-
-        Path parent = path.toAbsolutePath().getParent();
-        if (parent != null) {
-            Files.createDirectories(parent);
-        }
+        List<AggregatedRecord> data = prepareForSave(records, mode, path);
 
         CSVFormat format = CSVFormat.DEFAULT.builder()
                 .setHeader(HEADERS.toArray(new String[0]))
