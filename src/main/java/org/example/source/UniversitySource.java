@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.http.ApiHttpClient;
 import org.example.model.AggregatedRecord;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -12,6 +14,7 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Component
 public class UniversitySource implements ApiSource {
     private final ApiHttpClient httpClient;
     private final ObjectMapper mapper;
@@ -28,6 +31,10 @@ public class UniversitySource implements ApiSource {
 
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
+        if (!params.matches("[\\p{L}\\s-]+")) {
+            throw new IllegalArgumentException("Название страны должно содержать только буквы: " + params);
+        }
+
         String country = URLEncoder.encode(params, StandardCharsets.UTF_8);
         //noinspection HttpUrlsUsage
         String url = "http://universities.hipolabs.com/search?country=" + country;

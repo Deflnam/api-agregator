@@ -5,11 +5,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.http.ApiHttpClient;
 import org.example.model.AggregatedRecord;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Component
 public class CurrencySource implements ApiSource {
     private final ApiHttpClient httpClient;
     private final ObjectMapper mapper;
@@ -27,10 +30,16 @@ public class CurrencySource implements ApiSource {
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
         String[] parts = params.split(";");
-        String from = parts.length > 0 && !parts[0].isBlank() ? parts[0] : "USD";
-        String to = parts.length > 1 && !parts[1].isBlank() ? parts[1] : "EUR";
+        if (parts.length != 2
+                || !parts[0].trim().matches("[A-Za-z]{3}")
+                || !parts[1].trim().matches("[A-Za-z]{3}")) {
+            throw new IllegalArgumentException("Ожидаются коды валют в формате 'USD;EUR', получено: " + params);
+        }
 
-        String url = "https://api.frankfurter.app/latest?from=" + from + "&to=" + to;
+        String from = parts[0].trim().toUpperCase();
+        String to = parts[1].trim().toUpperCase();
+
+        String url = "https://api.frankfurter.dev/v1/latest?base=" + from + "&symbols=" + to;
 
         JsonNode root = mapper.readTree(httpClient.get(url));
         JsonNode rates = root.path("rates");

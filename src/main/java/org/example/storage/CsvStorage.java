@@ -32,7 +32,7 @@ public class CsvStorage implements DataStorage {
     }
 
     @Override
-    public void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
+    public synchronized void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
         List<AggregatedRecord> data = prepareForSave(records, mode, path);
 
         CSVFormat format = CSVFormat.DEFAULT.builder()
@@ -53,7 +53,7 @@ public class CsvStorage implements DataStorage {
     }
 
     @Override
-    public List<AggregatedRecord> readAll() throws IOException {
+    public synchronized List<AggregatedRecord> readAll() throws IOException {
         if (Files.notExists(path) || Files.size(path) == 0) {
             return List.of();
         }
