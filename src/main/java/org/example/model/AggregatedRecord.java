@@ -8,8 +8,4 @@ public record AggregatedRecord(
         String fetchedAt,
         Map<String, Object> payload
 ) {
-    @Override
-    public String toString() {
-        return sourceName + " | " + requestParams + " | " + fetchedAt + " | " + payload;
-    }
 }
