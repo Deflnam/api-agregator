@@ -29,6 +29,7 @@ public class UniversitySource implements ApiSource {
     @Override
     public AggregatedRecord fetch(String params) throws IOException, InterruptedException {
         String country = URLEncoder.encode(params, StandardCharsets.UTF_8);
+        //noinspection HttpUrlsUsage
         String url = "http://universities.hipolabs.com/search?country=" + country;
 
         JsonNode root = mapper.readTree(httpClient.get(url));
