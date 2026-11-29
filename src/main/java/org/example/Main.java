@@ -12,13 +12,14 @@ import java.time.Duration;
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
-     static void main(String[] args) {
+    public static void main(String[] args) {
         String format = findOption(args, "--format", "json");
         String defaultFile = "csv".equalsIgnoreCase(format) ? "data/output.csv" : "data/output.json";
         Path filePath = Path.of(findOption(args, "--file", defaultFile));
 
         try (HttpClient httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NORMAL)
                 .build()) {
             AppFactory factory = new AppFactory();
             CommandLineHandler handler = factory.createCli(httpClient, format, filePath);

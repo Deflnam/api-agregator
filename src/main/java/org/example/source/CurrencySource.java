@@ -30,7 +30,7 @@ public class CurrencySource implements ApiSource {
         String from = parts.length > 0 && !parts[0].isBlank() ? parts[0] : "USD";
         String to = parts.length > 1 && !parts[1].isBlank() ? parts[1] : "EUR";
 
-        String url = "https://api.frankfurter.app/latest?from=" + from + "&to=" + to;
+        String url = "https://api.frankfurter.dev/v1/latest?base=" + from + "&symbols=" + to;
 
         JsonNode root = mapper.readTree(httpClient.get(url));
         JsonNode rates = root.path("rates");
