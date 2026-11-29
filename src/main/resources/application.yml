@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+polling:
+  max-concurrent-tasks: 2
+  interval-seconds: 10
+  format: json
+  mode: append
+  file-path: data/output.json
+  sources:
+    openmeteo:
+      - "59.93;30.31"
+      - "55.75;37.62"
+    weather:
+      - "Moscow"
+      - "Berlin"
+    currency:
+      - "USD;EUR"
+      - "EUR;GBP"
+    universities:
+      - "Germany"
+      - "France"

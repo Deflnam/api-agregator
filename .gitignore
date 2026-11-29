@@ -45,3 +45,4 @@ bin/
 ### Coursework ###
 .idea/
 data/
+logs/

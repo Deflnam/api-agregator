@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.http.ApiHttpClient;
 import org.example.model.AggregatedRecord;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -12,6 +14,7 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Component
 public class WeatherSource implements ApiSource {
     private final ApiHttpClient httpClient;
     private final ObjectMapper mapper;
