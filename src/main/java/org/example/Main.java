@@ -12,7 +12,7 @@ import java.time.Duration;
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String format = findOption(args, "--format", "json");
         String defaultFile = "csv".equalsIgnoreCase(format) ? "data/output.csv" : "data/output.json";
         Path filePath = Path.of(findOption(args, "--file", defaultFile));
