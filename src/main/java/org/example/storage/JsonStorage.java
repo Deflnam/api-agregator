@@ -19,14 +19,14 @@ public class JsonStorage implements DataStorage {
     }
 
     @Override
-    public void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
+    public synchronized void save(List<AggregatedRecord> records, WriteMode mode) throws IOException {
         List<AggregatedRecord> data = prepareForSave(records, mode, path);
         objectMapper.writerWithDefaultPrettyPrinter()
                 .writeValue(path.toFile(), data);
     }
 
     @Override
-    public List<AggregatedRecord> readAll() throws IOException {
+    public synchronized List<AggregatedRecord> readAll() throws IOException {
         if (Files.notExists(path) || Files.size(path) == 0) {
             return List.of();
         }
